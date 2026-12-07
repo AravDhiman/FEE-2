@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Perriperrifries">
+    <title>Flexbox Layout</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: "Sanzia",cursive;
+            font-size: 24px;
+            background-color: #8ac6d1;
+            color: white;
+        }
+
+        .box {
+            background-color: rgb(12, 184, 78);
+            padding: 20px;
+            text-align: center;
+        }
+        header {
+            height: 10vh;
+        }
+        main {
+            flex: 1;
+            display: flex;
+        }
+        .left {
+            flex: 1;
+            background-color: #31a454;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .right {
+            flex: 1;
+            background-color: #114e18;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        footer {
+            height: 10vh;
+        }
+    </style>
+</head>
+<body>
+    <header class="box">
+        Header
+    </header>
+    <main>
+        <section class="left">
+            Left Side
+        </section>
+        <section class="right">
+            Right Side
+        </section>
+    </main>
+    <footer class="box">
+        Footer
+    </footer>
+</body>
+</html>

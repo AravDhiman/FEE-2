@@ -1,0 +1,115 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Overlapping Boxes Layout</title>
+    <style>
+        /* Basic reset and dark wireframe background theme */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #1e1e1e;
+            font-family: Arial, sans-serif;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 0; /* Removed padding to allow full screen fit */
+        }
+
+        /* Outer Wireframe Wrapper */
+        .wireframe-container {
+            width: 100%;
+            height: 100vh; /* Make container match full viewport height */
+            max-width: 100%; /* Removed the 900px limitation */
+            border: 2px solid #ffffff;
+            padding: 15px;
+            background-color: #333333;
+            display: flex;
+            flex-direction: column; /* Stack header, main, footer vertically */
+        }
+
+        /* Grid structures for header and footer rows */
+        .grid-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* 50/50 split */
+        }
+
+        .cell {
+            border: 1px solid #888888;
+            padding: 15px;
+            font-size: 1.1rem;
+        }
+
+        .row-header .cell {
+            height: 90px;
+        }
+
+        .row-footer .cell {
+            height: 80px;
+        }
+
+        /* Main Content Container (Middle Section) */
+        .main-content {
+            border-left: 1px solid #888888;
+            border-right: 1px solid #888888;
+            flex: 1; /* Stretch main section to fill remaining vertical space */
+            position: relative; /* Essential for absolute positioning of child components */
+        }
+
+        /* Blue Component Box Base Style */
+        .blue-box {
+            background-color: #3b9cf2;
+            width: 190px;
+            height: 120px;
+            position: absolute;
+            
+            /* Center alignment anchors */
+            top: 50%;
+            left: 50%;
+        }
+
+        /* Top-Left Overlapping Box */
+        .box-top-left {
+            transform: translate(-60%, -65%);
+            z-index: 1;
+        }
+
+        /* Bottom-Right Overlapping Box */
+        .box-bottom-right {
+            transform: translate(-20%, -25%);
+            z-index: 2; /* Layered on top of the first box */
+            border-left: 2px solid #333333; /* Visual separation line mimicry */
+            border-top: 2px solid #333333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wireframe-container">
+        <div class="grid-row row-header">
+            <div class="cell">Logo</div>
+            <div class="cell">Links</div>
+        </div>
+
+        <div class="main-content">
+            <div class="blue-box box-top-left"></div>
+            <div class="blue-box box-bottom-right"></div>
+        </div>
+
+        <div class="grid-row row-footer">
+            <div class="cell">Footer1</div>
+            <div class="cell">Footer2</div>
+        </div>
+    </div>
+
+</body>
+</html>

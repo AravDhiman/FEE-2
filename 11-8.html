@@ -1,0 +1,70 @@
+html code   <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            min-height: 100vh;
+            padding: 0;
+            margin: 0;
+        }
+        .box {
+            padding: 1rem;
+            height: 7rem;
+            width: 14rem;
+            border: 2px solid black;
+            margin: 10px;
+        }
+        /* bg1 class */
+        .bg1 {
+            background-color: blue;
+        }
+
+        .fcx{
+            display:flex;
+            flex-direction:column;
+            gap:0.5rem;
+            align-items:center;
+            justify-content:center;
+
+        }
+       
+        .card{
+            width: 14rem;
+            height: 7rem;
+            border: 1px solid black;
+            padding: 1rem;
+
+        }
+
+        .darktheme{
+            background-color: black;
+            color:white;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <button id="btn1">Theme1</button>
+    </header>
+    <!-- Section 1 -->
+    <section id="a" class="box bg1">
+        🤣 Section1
+    </section>
+    <script src="demo.js">
+
+        const btn1=document.querySelector("#btn1");
+        btn1.addEventListener("click",function(){
+            document.body.classList.toggle("darktheme");
+            if(document.body.classList.contains("darktheme")){
+                btn1.textContent="Theme2";
+            }else{
+                btn1.textContent="Theme1";
+            }
+        })
+    </script>
+</body>
+</html>
